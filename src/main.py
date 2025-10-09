@@ -187,17 +187,19 @@ def tag_german_text(text):
 
 
 def parse_args(args=None):
-    """ Parse command-line arguments. """
+    """Parse command-line arguments."""
     parser = argparse.ArgumentParser(description="Tag German text with POS markers.")
-    parser.add_argument("text", type=str, help="The German text to be tagged.")
-    return parser.parse_args(args)
+    parser.add_argument(
+        "text", nargs=argparse.REMAINDER, help="The German text to be tagged."
+    )
+    parsed_args = parser.parse_args(args)
+    text = " ".join(parsed_args.text)
+    return text
 
 
 def main(args=None):
-    """ Main function to run the POS tagging. """
-    parsed_args = parse_args(args)
-    
-    text = parsed_args.text
+    """Main function to run the POS tagging."""
+    text = parse_args(args)
 
     result = tag_german_text(text)
     return result

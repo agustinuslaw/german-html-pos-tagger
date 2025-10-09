@@ -8,13 +8,13 @@ Structure was copy pasted from vocabulary-builder-py so it is a bit messy.
 ```
 cd {root project}
 py -m venv venv
-venv\Scripts\activate
+venv\Scripts\activate.bat
 pip install -r requirements.txt
 ```
 
 ## Usage 
 
-Execute `py -m src.main 'Eine Deutsche satz'`
+Execute `py -m src.main 'Samuel Alden Thorn, nimmst du freiwillig deine Pflichten als einer von Earths Bezeugten an und erfüllst damit einen Teil der Schuld deines Planeten gegenüber Artona?'`
 
 ## Testing
 
