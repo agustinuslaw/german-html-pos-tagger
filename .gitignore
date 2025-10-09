@@ -1,3 +1,10 @@
+# Personal
+dict_cc_de_en.txt
+dictcc/
+excluded.txt
+
+old_venv
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
