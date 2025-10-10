@@ -152,7 +152,7 @@ def tag_text(nlp, text):
 
             # Add punctuation or space 
             if token.is_punct:
-                result.append(token.text)
+                result.append(token.text_with_ws)
             else:
                 result.append(" ")
 
