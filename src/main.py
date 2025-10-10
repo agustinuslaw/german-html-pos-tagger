@@ -111,7 +111,7 @@ def get_pos_class(token):
     pos = token.pos_
 
     # Priority: specific case information, then POS mapping
-    if pos in ["NOUN", "PROPN", "DET"]:
+    if pos in ["NOUN", "PROPN", "DET", "PRON"]:
         case = get_case(token)
         if case:
             return case
