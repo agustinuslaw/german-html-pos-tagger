@@ -1,8 +1,6 @@
 # Script to activate the virtual environment and run the Python script
 
-# Adjust the path to your project directory as necessary
-$env:APP_PATH = "C:\path\to\your\german-html-pos-tagger\"
-Push-Location $env:APP_PATH
+Push-Location "$PSScriptRoot\.."
 
 # Activate the virtual environment
 . .\venv\Scripts\Activate.ps1

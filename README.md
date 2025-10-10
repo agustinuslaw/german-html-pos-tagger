@@ -43,6 +43,12 @@ Execute:
 py -m src.main --lang de_core_news_sm 'Samuel Alden Thorn, nimmst du freiwillig deine Pflichten als einer von Earths Bezeugten an und erfüllst damit einen Teil der Schuld deines Planeten gegenüber Artona?'
 ```
 
+Alternatively execute the runner script:
+
+```sh
+bin/pos --lang de_core_news_sm 'Samuel Alden Thorn, nimmst du freiwillig deine Pflichten als einer von Earths Bezeugten an und erfüllst damit einen Teil der Schuld deines Planeten gegenüber Artona?'
+```
+
 Which outputs html with custom tag:
 
 ```html
