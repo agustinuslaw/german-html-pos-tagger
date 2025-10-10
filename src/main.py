@@ -62,6 +62,7 @@ RULES:
 
 import re
 import argparse
+import token
 import spacy
 
 LANG_ALIASES = {
@@ -152,11 +153,22 @@ def tag_text(nlp, text):
     for token in doc:
         pos_class = get_pos_class(token)
 
+        if token.text == "nicht":
+            print(f"Found 'nicht' token: {token.text}, POS: {token.pos_}, Morph: {token.morph}, Context: {token.head} ")
+            print(f"{token.head.text_with_ws in current_tokens} ")
+        
         # If punctuation or whitespace, add it directly
         if not token.is_punct and not token.is_space:
             
-            if pos_class == current_pos or pos_class == "part":
+            if pos_class == current_pos:
                 # Same POS, accumulate tokens
+                current_tokens.append(token.text_with_ws)
+            elif pos_class == "part" and token.head.text_with_ws in current_tokens:
+                # Particle follows its head, accumulate tokens
+                current_tokens.append(token.text_with_ws)
+            elif current_pos == "part" and pos_class != "part":
+                # No current POS, start new group with particle
+                current_pos = pos_class
                 current_tokens.append(token.text_with_ws)
             else:
                 # Different POS, flush current group and start new one
