@@ -49,12 +49,12 @@ RULES:
 
 5. PUNCTUATION NORMALIZATION:
     Transform non-ASCII German punctuation to ASCII equivalents:
-    - „ (German opening quote) → "
-    - " (German closing quote) → "
-    - ‚ (German single opening quote) → '
-    - ' (German single closing quote) → '
-    - – (en-dash) → -
-    - — (em-dash) → -
+    - „ (German opening quote) to "
+    - " (German closing quote) to "
+    - ‚ (German single opening quote) to '
+    - ' (German single closing quote) to '
+    - – (en-dash) to -
+    - — (em-dash) to -
 
 6. PRESERVE GERMAN CHARACTERS:
     Keep ö, ü, ä, ß and their capitalized versions (Ö, Ü, Ä, ẞ) as-is.
@@ -64,8 +64,10 @@ import re
 import argparse
 import spacy
 
-# Load German language model
-nlp = spacy.load("de_core_news_sm")
+LANG_ALIASES = {
+    "de": "de_core_news_sm",
+    "en": "en_core_web_sm",
+}
 
 # Mapping from spaCy tags to short forms
 POS_MAPPING = {
@@ -130,7 +132,7 @@ def normalize_punctuation(text):
     return text
 
 
-def tag_german_text(text):
+def tag_german_text(nlp, text):
     """Tag German text with POS markers and return HTML output."""
     # Normalize punctuation
     text = normalize_punctuation(text)
@@ -178,9 +180,9 @@ def tag_german_text(text):
         result.append(f'<pos class="{current_pos}">{combined_text}</pos>')
 
     # Clean up output: remove extra spaces
-    result = "".join(result)
+    result = " ".join(result)
     result = re.sub(r"\s+", " ", result)
-    result = re.sub(r" (?=[,.!?;\"])", "", result)
+    result = re.sub(r" (?=[,.!?;])", "", result)
     result = result.strip()
 
     return result
@@ -190,21 +192,40 @@ def parse_args(args=None):
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser(description="Tag German text with POS markers.")
     parser.add_argument(
-        "text", nargs=argparse.REMAINDER, help="The German text to be tagged."
+        "-l", "--lang",
+        type=str,
+        default="de_core_news_sm",
+        help="Language model to use (e.g., de_core_news_sm for German, en_core_web_sm for English).",
+    )
+    parser.add_argument(
+        "text_args", nargs=argparse.REMAINDER, help="The German text to be tagged. Doesn't have to be quoted if passed as last argument(s)."
     )
     parsed_args = parser.parse_args(args)
-    text = " ".join(parsed_args.text)
-    return text
+    
+    return parsed_args
 
+def load_model(model_name):
+    """ Load the specified spaCy model, or throw an error with instructions if not found."""
+    model_name = LANG_ALIASES.get(model_name, model_name)
+    try:
+        return spacy.load(model_name)
+    except Exception as e:
+        print(f"Model '{model_name}' not found or failed to load: {e}")
+        print(f"Please execute the following command to download the model in your venv:")
+        print(f"python -m spacy download {model_name}")
+        raise e
 
 def main(args=None):
     """Main function to run the POS tagging."""
-    text = parse_args(args)
+    parsed_args = parse_args(args)
+    lang_model_name = parsed_args.lang.lower()
+    text = " ".join(parsed_args.text_args)
 
-    result = tag_german_text(text)
-    return result
+    nlp = load_model(lang_model_name)
+
+    result = tag_german_text(nlp, text) 
+    print(result)
 
 
 if __name__ == "__main__":
-    output = main()
-    print(output)
+    main()

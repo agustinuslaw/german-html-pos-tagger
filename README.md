@@ -1,20 +1,60 @@
-# german-html-pos-tagger
-German Noun Case + Part of Speech tagger for my Anki sentence mining purposes. 
+# spacy-html-pos-tagger
 
-Structure was copy pasted from vocabulary-builder-py so it is a bit messy.
+Python Spacy Noun Case + Part of Speech tagger for my Anki sentence mining purposes.
+
+Structure was copy pasted from my `vocabulary-builder-py` so it is a bit messy.
 
 ## Setup
+
+The `requirements.txt` alredy includes Spacy german and english corpus.
+
+For powershell terminal use `activate.ps1`.
 
 ```
 cd {root project}
 py -m venv venv
-venv\Scripts\activate.bat
+venv\Scripts\activate.ps1
 pip install -r requirements.txt
 ```
 
-## Usage 
+To add more languages:
 
-Execute `py -m src.main 'Samuel Alden Thorn, nimmst du freiwillig deine Pflichten als einer von Earths Bezeugten an und erfüllst damit einen Teil der Schuld deines Planeten gegenüber Artona?'`
+```sh
+python -m spacy download es_core_news_sm
+```
+
+To add more `spacy` language model aliases in `main.py`:
+
+```py
+LANG_ALIASES = {
+    "de": "de_core_news_sm",
+    "en": "en_core_web_sm",
+    "es": "s_core_news_sm"
+}
+```
+
+## Usage
+
+Execute:
+
+```sh
+py -m src.main --lang de_core_news_sm 'Samuel Alden Thorn, nimmst du freiwillig deine Pflichten als einer von Earths Bezeugten an und erfüllst damit einen Teil der Schuld deines Planeten gegenüber Artona?'
+```
+
+Which outputs html with custom tag:
+
+```html
+<pos class="nom">Samuel Alden Thorn</pos>, <pos class="verb">nimmst</pos>
+<pos class="pron">du</pos> <pos class="adv">freiwillig</pos>
+<pos class="adj">deine</pos> <pos class="acc">Pflichten</pos>
+<pos class="adp">als</pos> <pos class="pron">einer</pos>
+<pos class="adp">von</pos> <pos class="gen">Earths</pos>
+<pos class="dat">Bezeugten</pos> <pos class="adp">an</pos>
+<pos class="cconj">und</pos> <pos class="verb">erfüllst</pos>
+<pos class="adv">damit</pos> <pos class="acc">einen Teil</pos>
+<pos class="gen">der Schuld deines Planeten</pos>
+<pos class="adp">gegenüber</pos> <pos class="dat">Artona</pos>?
+```
 
 ## Testing
 
