@@ -180,7 +180,7 @@ def tag_text(nlp, text):
     # Flush any remaining tokens
     if current_tokens and current_pos:
         combined_text = " ".join(current_tokens)
-        result.append(f'<pos class="{current_pos}">{combined_text}</pos>')
+        result.append(f'<pos class="{current_pos} title="{current_pos}">{combined_text}</pos>')
 
     # Clean up output: remove extra spaces
     result = " ".join(result)
