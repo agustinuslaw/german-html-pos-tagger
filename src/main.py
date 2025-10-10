@@ -126,7 +126,6 @@ def tag_text(nlp, text):
     current_tokens = []
 
     for token in doc:
-        print(token)
         pos_class = get_pos_class(token)
 
         # If punctuation or whitespace, add it directly
