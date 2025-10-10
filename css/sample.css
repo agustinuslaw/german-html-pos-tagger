@@ -59,7 +59,8 @@ pos.adv {
   font-weight: var(--pos-weight);
 }
 
-pos.conj {
+pos.cconj,
+pos.sconj {
   color: var(--conjunction);
   font-weight: var(--pos-weight);
 }
