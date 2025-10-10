@@ -1,5 +1,5 @@
 import unittest
-from src.main import tag_german_text
+from src.main import tag_text
 import os
 
 
@@ -15,7 +15,7 @@ class TestMain(unittest.TestCase):
         expected = '"<pos class="verb">Übertreib</pos><pos class="pron">es</pos>",<pos class="verb">sagte</pos><pos class="nom">Keiko</pos><pos class="adv">scharf</pos>."<pos class="nom">Der Glanz</pos><pos class="aux">ist</pos><pos class="adv">perfekt</pos>."'
 
         # act
-        actual = tag_german_text(input_text)
+        actual = tag_text(input_text)
 
         # assert
         self.assertEqual(expected, actual)

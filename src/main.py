@@ -135,7 +135,7 @@ def normalize_punctuation(text):
     return text
 
 
-def tag_german_text(nlp, text):
+def tag_text(nlp, text):
     """Tag German text with POS markers and return HTML output."""
     # Normalize punctuation
     text = normalize_punctuation(text)
@@ -159,7 +159,7 @@ def tag_german_text(nlp, text):
                 # Different POS, flush current group and start new one
                 if current_tokens and current_pos:
                     combined_text = " ".join(current_tokens)
-                    result.append(f'<pos class="{current_pos}">{combined_text}</pos>')
+                    result.append(f'<pos class="{current_pos}" title="{current_pos}">{combined_text}</pos>')
 
                 current_pos = pos_class
                 current_tokens = [token.text] if pos_class else []
@@ -167,7 +167,7 @@ def tag_german_text(nlp, text):
             # Flush current group before adding punctuation/space
             if current_tokens and current_pos:
                 combined_text = " ".join(current_tokens)
-                result.append(f'<pos class="{current_pos}">{combined_text}</pos>')
+                result.append(f'<pos class="{current_pos}" title="{current_pos}">{combined_text}</pos>')
                 current_pos = None
                 current_tokens = []
 
@@ -226,7 +226,7 @@ def main(args=None):
 
     nlp = load_model(lang_model_name)
 
-    result = tag_german_text(nlp, text) 
+    result = tag_text(nlp, text) 
     print(result)
 
 
