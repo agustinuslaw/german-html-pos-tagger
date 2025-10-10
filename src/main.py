@@ -159,7 +159,7 @@ def tag_text(nlp, text):
                 # Different POS, flush current group and start new one
                 if current_tokens and current_pos:
                     combined_text = " ".join(current_tokens)
-                    result.append(f'<pos class="{current_pos}" title="{current_pos}">{combined_text}</pos>')
+                    result.append(f'<pos class="{current_pos}">{combined_text}</pos>')
 
                 current_pos = pos_class
                 current_tokens = [token.text] if pos_class else []
@@ -167,7 +167,7 @@ def tag_text(nlp, text):
             # Flush current group before adding punctuation/space
             if current_tokens and current_pos:
                 combined_text = " ".join(current_tokens)
-                result.append(f'<pos class="{current_pos}" title="{current_pos}">{combined_text}</pos>')
+                result.append(f'<pos class="{current_pos}">{combined_text}</pos>')
                 current_pos = None
                 current_tokens = []
 
@@ -180,7 +180,7 @@ def tag_text(nlp, text):
     # Flush any remaining tokens
     if current_tokens and current_pos:
         combined_text = " ".join(current_tokens)
-        result.append(f'<pos class="{current_pos} title="{current_pos}">{combined_text}</pos>')
+        result.append(f'<pos class="{current_pos}">{combined_text}</pos>')
 
     # Clean up output: remove extra spaces
     result = " ".join(result)
