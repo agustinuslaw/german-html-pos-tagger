@@ -6,6 +6,8 @@ Structure was copy pasted from my `vocabulary-builder-py` so it is a bit messy.
 
 ## Setup
 
+All the setup is for Windows OS. For Linux adaptations are needed.
+
 The `requirements.txt` alredy includes Spacy german and english corpus.
 
 For powershell terminal use `activate.ps1`.
@@ -55,6 +57,15 @@ Which outputs html with custom tag:
 <pos class="gen">der Schuld deines Planeten</pos>
 <pos class="adp">gegenüber</pos> <pos class="dat">Artona</pos>?
 ```
+
+## Easy Terminal Use
+
+To run from your terminal easily:
+
+- copy `bin` to `$env:LOCALAPPDATA`
+- add `$env:LOCALAPPDATA\bin` to your user `PATH`
+- you can now use it directly `depos Der Satz von Bayes ist ein mathematischer Satz aus der Wahrscheinlichkeitstheorie, der die Berechnung bedingter Wahrscheinlichkeiten beschreibt`
+- append `| clip` pipe to copy to your clipboard
 
 ## Testing
 
