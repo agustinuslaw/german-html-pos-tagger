@@ -69,28 +69,6 @@ LANG_ALIASES = {
     "en": "en_core_web_sm",
 }
 
-# Mapping from spaCy tags to short forms. 
-# Also only those whose key are defined here are used for tagging.
-# Might frequently change depending on personal needs. 
-# As a default simply makes spaCy tags lowercase.
-POS_MAPPING = {
-    # These will just be overriden by noun-case detection
-    "NOUN": "noun",
-    "PROPN": "propn",
-    "DET": "det",
-    # Will be formatted as verbs
-    "VERB": "verb",
-    "AUX": "aux",
-    # Standard POS tags
-    "ADP": "adp",
-    "ADV": "adv",
-    "ADJ": "adj",
-    "CCONJ": "cconj",
-    "SCONJ": "sconj",
-    "PRON": "pron",
-}
-
-
 # More specific case detection based on morphological tags
 def get_case(token):
     """Extract grammatical case from token if available."""
@@ -115,9 +93,9 @@ def get_pos_class(token):
         case = get_case(token)
         if case:
             return case
-        return POS_MAPPING.get(pos, None)
+        return pos.lower()
 
-    return POS_MAPPING.get(pos, None)
+    return pos.lower()
 
 
 def normalize_punctuation(text):
@@ -148,10 +126,13 @@ def tag_text(nlp, text):
     current_tokens = []
 
     for token in doc:
+        print(token)
         pos_class = get_pos_class(token)
 
         # If punctuation or whitespace, add it directly
-        if not token.is_punct and not token.is_space:
+        if token.pos_ == "PART":
+            current_tokens.append(token.text)
+        elif not token.is_punct and not token.is_space:
             if pos_class == current_pos:
                 # Same POS, accumulate tokens
                 current_tokens.append(token.text)
@@ -172,10 +153,8 @@ def tag_text(nlp, text):
                 current_tokens = []
 
             # Add punctuation or space
-            if token.is_punct:
-                result.append(token.text)
             else:
-                result.append(" ")
+                result.append(token.text)
 
     # Flush any remaining tokens
     if current_tokens and current_pos:
