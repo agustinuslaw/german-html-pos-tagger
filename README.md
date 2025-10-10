@@ -68,10 +68,7 @@ Which outputs html with custom tag:
 
 To run from your terminal easily:
 
-- copy `bin` to `$env:LOCALAPPDATA`
-- add `$env:LOCALAPPDATA\bin` to your user `PATH`
-- you can now use it directly `depos Der Satz von Bayes ist ein mathematischer Satz aus der Wahrscheinlichkeitstheorie, der die Berechnung bedingter Wahrscheinlichkeiten beschreibt`
-- append `| clip` pipe to copy to your clipboard
+- add `/bin` to User PATH
 
 ## Testing
 
