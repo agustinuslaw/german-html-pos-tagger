@@ -4,6 +4,11 @@ Python Spacy Noun Case + Part of Speech tagger for my Anki sentence mining purpo
 
 Structure was copy pasted from my `vocabulary-builder-py` so it is a bit messy.
 
+## Bug
+
+- doesn't -> does
+- to commit -> commit
+
 ## Setup
 
 All the setup is for Windows OS. For Linux adaptations are needed.
