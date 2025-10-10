@@ -4,8 +4,14 @@ Push-Location "$PSScriptRoot\.."
 
 # Activate the virtual environment
 . .\venv\Scripts\Activate.ps1
-# Run the Python script forwarding all arguments from batch script %*
-python -m src.main $args
+
+# Ensure the output encoding is set to UTF-8 for proper clipboard handling
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
+# Store to clipboard
+python -m src.main $args | Tee-Object -Variable captured | clip; 
+Write-Output $captured
+
 # Deactivate the virtual environment
 deactivate
 
