@@ -12,10 +12,10 @@ The `requirements.txt` alredy includes Spacy german and english corpus.
 
 For powershell terminal use `activate.ps1`.
 
-```
+```sh
 cd {root project}
 py -m venv venv
-venv\Scripts\activate.ps1
+. venv\Scripts\activate.ps1
 pip install -r requirements.txt
 ```
 
