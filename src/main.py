@@ -69,11 +69,14 @@ LANG_ALIASES = {
     "en": "en_core_web_sm",
 }
 
-# Mapping from spaCy tags to short forms
+# Mapping from spaCy tags to short forms. 
+# Also only those whose key are defined here are used for tagging.
+# Might frequently change depending on personal needs. 
+# As a default simply makes spaCy tags lowercase.
 POS_MAPPING = {
     # These will just be overriden by noun-case detection
     "NOUN": "noun",
-    "PROPN": "prop",
+    "PROPN": "propn",
     "DET": "det",
     # Will be formatted as verbs
     "VERB": "verb",

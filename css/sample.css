@@ -1,0 +1,76 @@
+/* German Parts of Speech Styling for Anki Cards */
+:root {
+  /* Soft blue, lighter than original */
+  --nominative: #7aa2f7;
+  /* Cyan, echoes your accent */
+  --accusative: #89ddff;
+  /* Light green, warm complement */
+  --dative: #9ece6a;
+  /* Deep forest green */
+  --genitive: #558b2f;
+  /* Soft rose-red, less harsh */
+  --verb: #f7768e;
+  /* Warm amber-orange */
+  --adverb: #ff9e64;
+  /* Muted blue-grey (softer than pure black) */
+  --conjunction: #565f89;
+  /* Lavender-purple, maintains theme */
+  --adjective: #bb9af7;
+  /* Soft mauve-pink */
+  --pronoun: #f5bde6;
+  --pos-weight-light: 300;
+  --pos-weight: 500;
+  --pos-weight-bolder: 700;
+}
+
+/* The additional selector is to deal with .cloze */
+
+pos.nom,
+pos.propn,
+pos.noun,
+pos.det {
+  color: var(--nominative);
+  font-weight: var(--pos-weight);
+}
+
+pos.acc {
+  color: var(--accusative);
+  font-weight: var(--pos-weight);
+}
+
+pos.dat {
+  color: var(--dative);
+  font-weight: var(--pos-weight);
+}
+
+pos.gen {
+  color: var(--genitive);
+  font-weight: var(--pos-weight);
+}
+
+pos.aux,
+pos.verb {
+  color: var(--verb);
+  font-weight: var(--pos-weight-bolder);
+}
+
+pos.adv {
+  color: var(--adverb);
+  font-weight: var(--pos-weight);
+}
+
+pos.conj {
+  color: var(--conjunction);
+  font-weight: var(--pos-weight);
+}
+
+pos.adj {
+  color: var(--adjective);
+  font-style: italic;
+  font-weight: var(--pos-weight);
+}
+
+pos.pron {
+  color: var(--pronoun);
+  font-weight: var(--pos-weight);
+}
