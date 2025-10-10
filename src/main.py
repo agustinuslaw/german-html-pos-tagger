@@ -129,20 +129,19 @@ def tag_text(nlp, text):
         pos_class = get_pos_class(token)
 
         # If punctuation or whitespace, add it directly
-        if token.pos_ == "PART":
-            current_tokens.append(token.text)
-        elif not token.is_punct and not token.is_space:
-            if pos_class == current_pos:
+        if not token.is_punct and not token.is_space:
+            
+            if pos_class == current_pos or pos_class == "part":
                 # Same POS, accumulate tokens
-                current_tokens.append(token.text)
+                current_tokens.append(token.text_with_ws)
             else:
                 # Different POS, flush current group and start new one
                 if current_tokens and current_pos:
-                    combined_text = " ".join(current_tokens)
+                    combined_text = "".join(current_tokens)
                     result.append(f'<pos class="{current_pos}">{combined_text}</pos>')
 
                 current_pos = pos_class
-                current_tokens = [token.text] if pos_class else []
+                current_tokens = [token.text_with_ws] if pos_class else []
         else:
             # Flush current group before adding punctuation/space
             if current_tokens and current_pos:
@@ -151,17 +150,19 @@ def tag_text(nlp, text):
                 current_pos = None
                 current_tokens = []
 
-            # Add punctuation or space
-            else:
+            # Add punctuation or space 
+            if token.is_punct:
                 result.append(token.text)
+            else:
+                result.append(" ")
 
     # Flush any remaining tokens
     if current_tokens and current_pos:
-        combined_text = " ".join(current_tokens)
+        combined_text = "".join(current_tokens)
         result.append(f'<pos class="{current_pos}">{combined_text}</pos>')
 
     # Clean up output: remove extra spaces
-    result = " ".join(result)
+    result = "".join(result)
     result = re.sub(r"\s+", " ", result)
     result = re.sub(r" (?=[,.!?;])", "", result)
     result = result.strip()
