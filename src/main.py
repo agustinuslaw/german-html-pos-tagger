@@ -90,28 +90,11 @@ def get_pos_class(token):
     pos = token.pos_
     # Handle special cases
     if pos == "PRON":
-        pron_type = token.morph.get("PronType")
         # relative, interrogative, demonstrative, indefinite, personal, total, article, emphatic, exclusive
-        if "Rel" in pron_type:
-            return "pron rel"
-        elif "Int" in pron_type:
-            return "pron int"
-        elif "Dem" in pron_type:
-            return "pron dem"
-        elif "Ind" in pron_type:
-            return "pron ind"
-        elif "Prs" in pron_type:
-            return "pron prs"
-        elif "Tot" in pron_type:
-            return "pron tot"
-        elif "Art" in pron_type:
-            return "pron art"
-        elif "Emp" in pron_type:
-            return "pron emp"
-        elif "Exc" in pron_type:
-            return "pron exc"
-        else:
-            return "pron"
+        pron_type = token.morph.get("PronType")
+        if pron_type:
+            return "pron " + pron_type.lower()
+        return "pron"
     
     # Priority: specific case information, then POS mapping
     if pos in ["NOUN", "PROPN", "DET"]:
