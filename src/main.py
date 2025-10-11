@@ -92,7 +92,7 @@ def get_pos_class(token):
     if pos == "PRON":
         # relative, interrogative, demonstrative, indefinite, personal, total, article, emphatic, exclusive
         pron_type = token.morph.get("PronType")
-        if pron_type and pron_type.len > 0:
+        if pron_type and len(pron_type) > 0:
             return "pron " + pron_type[0].lower()
         return "pron"
     
