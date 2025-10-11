@@ -93,7 +93,9 @@ def get_pos_class(token):
         # relative, interrogative, demonstrative, indefinite, personal, total, article, emphatic, exclusive
         pron_type = token.morph.get("PronType")
         if pron_type and len(pron_type) > 0:
-            return "pron " + pron_type[0].lower()
+            # map pron type to a csv string
+            pron_type_str = " ".join([pt.lower() for pt in pron_type])
+            return "pron " + pron_type_str
         return "pron"
     
     # Priority: specific case information, then POS mapping
